@@ -50,6 +50,13 @@ get into the details and do it themselves.
     Memory usage tuning, how close did each array-stack get to running out of memory?
     On allocation, check if the current free items in the stack are a minimum, if so
     update a number in the array-stack.
+
+    On deallocation, zero out the first part of the pstruct, to detect use after deallocation
+    and double deallocation, using pstruct type checks of function arguments.
+
+    Validate array address, for deallocation and type checking. It s/b between the start
+    and end (exclusive) of the array, and the address minus the start of the array, mod
+    the pstruct size, s/b zero.
   
     Allocation counting. On allocation, increment a number saved in the array-stack.
   
