@@ -1,7 +1,8 @@
 # risc-v-memory-management-vf2
 A simple memory management method for progams written in GNU 64-bit Assembler Language on a VisionFive 2 SBC.
 
-This project may make large Assembler Language programs more practical by enabling/conventionlizing structs, linked lists, allocation and deallocation. 
+This project may make large Assembler Language programs more practical by enabling/conventionlizing structs, linked lists, allocation and deallocation,
+detection of memory problems.
 
 I'm not using complex combinations of instructions, it should be easy to port.
 
@@ -12,10 +13,13 @@ Define an array of pstructs, then allocate and deallocate pstructs from the arra
 Multiple arrays, of different pstruct size and number, can be made.
 
 A special-purpose stack is paired with each array of pstructs.
+The stack does not use a dedicated register.
 
 The special-purpose stack is initialized with the address of each array pstruct.
+It has a known maximum size.
 
 Allocation and deallocation is fairly fast because it involves only popping or pushing the stack.
+Performance never changes.
 
 The capacity of each array-stack, is configurable at instance creation.
 
@@ -31,7 +35,7 @@ Diagnosis of a memory leak can begin with the stack that becomes exhausted.
 
 The first word of every pstruct is set to a unique number, to indicate its type.
 
-Lists have to contain only one type of pstruct.
+Lists have to contain only one type of pstruct, but enhancements can change that.
 
 Instances of stacks may be used without any corresponding array, by running stack_new.
 
